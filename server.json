@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.sonarsense/mcp",
+  "title": "Sonarsense Assistant",
+  "description": "Remote MCP server for bot-free meeting summaries, transcripts, Markdown exports, and profiles.",
+  "version": "0.3.0",
+  "websiteUrl": "https://sonarsense.app?ref=mcp",
+  "repository": {
+    "url": "https://github.com/ciddowme/sonarsense-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.sonarsense.app/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Personal Bearer token from Sonarsense Assistant (Settings -> MCP)",
+          "value": "Bearer {api_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "api_key": {
+              "description": "Sonarsense MCP API key (starts with ss_mcp_)",
+              "placeholder": "ss_mcp_...",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

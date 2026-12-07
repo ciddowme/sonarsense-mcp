@@ -1,0 +1,13 @@
+{
+  "name": "sonarsense-mcp",
+  "version": "0.3.0",
+  "description": "Connect Gemini CLI to Sonarsense Assistant past meeting summaries, speaker-attributed transcripts, Markdown exports, and profiles via Remote MCP.",
+  "mcpServers": {
+    "sonarsense": {
+      "httpUrl": "https://api.sonarsense.app/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SONARSENSE_MCP_KEY}"
+      }
+    }
+  }
+}
