@@ -1,6 +1,6 @@
 # Sonarsense Assistant Remote MCP Server
 
-Connect AI coding agents, chat clients, and local Markdown vaults to your finished meetings in **Sonarsense Assistant** (Windows and macOS).
+Connect AI coding agents, chat clients, and local Markdown vaults to your finished meetings in **Sonarsense Assistant** (Windows; macOS Apple Silicon coming soon).
 
 - **Website:** [https://sonarsense.app](https://sonarsense.app?ref=mcp)
 - **Remote MCP Endpoint:** `https://api.sonarsense.app/api/mcp` (Streamable HTTP, JSON-RPC 2.0)
@@ -14,18 +14,19 @@ Connect AI coding agents, chat clients, and local Markdown vaults to your finish
 
 ## What Sonarsense Assistant Does
 
-Sonarsense Assistant is a desktop real-time AI meeting assistant for **Windows and macOS** that captures your microphone (`Me`) and system/call audio (`Others`) locally without adding a bot to Zoom, Microsoft Teams, Google Meet, Webex, or Slack Huddles.
+Sonarsense Assistant is a desktop real-time AI meeting assistant for **Windows** (macOS Apple Silicon coming soon) that captures your microphone (`Me`) and system/call audio (`Others`) locally without adding a bot to Zoom, Microsoft Teams, Google Meet, Webex, or Slack Huddles.
 
 After a call ends, you get:
-1. **Remote MCP access** at `https://api.sonarsense.app/api/mcp` for Claude Code, Cursor, VS Code, Windsurf, Cline, Raycast, JetBrains, Gemini CLI, and Mistral Le Chat.
+1. **Remote MCP access** at `https://api.sonarsense.app/api/mcp` for Claude, ChatGPT, Gemini, Claude Code, VS Code, Windsurf, Cline, Raycast, JetBrains, and Mistral Le Chat.
 2. **Automatic local `.md` export** (default `Documents/Sonarsense`, or any Obsidian / Logseq vault folder) with YAML frontmatter, structured Summary, and speaker-attributed Transcript (`Me` vs `Others`). See [examples/sample-meeting.md](examples/sample-meeting.md).
-3. **Built-in Email export** (on paid plans: Start, Pro, Max) for sending structured summaries to any email address, including Email-to-Tool intake addresses.
+3. **Outbound webhooks & knowledge base** supporting 10 KB formats (`PDF, DOCX, XLSX, XLS, CSV, TSV, PPTX, TXT, MD, JSON`) and outbound webhooks for Zapier, Make, n8n, Pipedream, and Activepieces.
+4. **Built-in Email export** (on paid plans: Start, Pro, Max) for sending structured summaries to any email address, including Email-to-Tool intake addresses.
 
 ---
 
 ## Step 1: Get Your Personal MCP Key
 
-1. Open **Sonarsense Assistant** on Windows or macOS.
+1. Open **Sonarsense Assistant** on Windows.
 2. Go to **Settings -> MCP**.
 3. Turn on the **Remote MCP** toggle (OFF by default for safety).
 4. Copy your personal API key (format: `ss_mcp_...`).
@@ -47,9 +48,9 @@ claude mcp add --transport http sonarsense https://api.sonarsense.app/api/mcp \
   --header "Authorization: Bearer YOUR_SONARSENSE_MCP_KEY"
 ```
 
-### Cursor
+### Generic MCP Client (JSON)
 
-Add to `~/.cursor/mcp.json` or `<project>/.cursor/mcp.json`:
+Add to your MCP client's JSON configuration (for Claude, ChatGPT, Gemini, or any Streamable HTTP MCP client):
 
 ```json
 {
@@ -202,13 +203,13 @@ Disabled optional permissions return JSON-RPC error `-32003`.
 
 ## Agent Skill (`SKILL.md`)
 
-This repository ships a portable [SKILL.md](SKILL.md) for Claude Code, Cursor, and Codex. Drop it into your skills folder (for example `.claude/skills/sonarsense-meetings/SKILL.md` or `.cursor/skills/sonarsense-meetings/SKILL.md`) so your agent knows how to query meetings, cite dates and speakers accurately, and pair Sonarsense with other MCP servers.
+This repository ships a portable [SKILL.md](SKILL.md) for Claude Code, ChatGPT, Gemini CLI, and Codex. Drop it into your agent's skills folder (for example `.claude/skills/sonarsense-meetings/SKILL.md`) so your agent knows how to query meetings, cite dates and speakers accurately, and pair Sonarsense with other MCP servers.
 
 ---
 
 ## Example Prompts (Including Multi-MCP Workflows)
 
-Sonarsense does not yet have native auto-sync into Notion, Linear, Jira, Confluence, or CRMs. Today, you can run clean cross-tool workflows directly inside Claude Code or Cursor by pairing **Sonarsense MCP** with the official **Notion**, **Linear**, or **Atlassian (Jira & Confluence)** MCP servers in the same agent session:
+Sonarsense ships outbound webhooks (Zapier, Make, n8n, Pipedream, Activepieces) for routing finished calls into Notion, Linear, Jira, Confluence, Slack, and CRMs. You can also run cross-tool workflows directly inside Claude, ChatGPT, or Gemini by pairing **Sonarsense MCP** with the official **Notion**, **Linear**, or **Atlassian (Jira & Confluence)** MCP servers in the same agent session:
 
 1. **Prep before a recurring client call:**
    > "Search my Sonarsense meetings for Acme Logistics. Read the last 3 summaries, pull exact transcript quotes for any pricing or security objections, and give me a 5-bullet prep brief for today's call."
@@ -216,7 +217,7 @@ Sonarsense does not yet have native auto-sync into Notion, Linear, Jira, Conflue
 2. **Extract weekly objections across all sales calls:**
    > "List all my finished Sonarsense meetings from the last 7 days, read their summaries, and group every customer objection by theme with meeting dates and exact quotes from the Others speaker."
 
-3. **Verify technical commitments against your repo in Cursor:**
+3. **Verify technical commitments against your repo:**
    > "Check my recent Sonarsense calls about the Q4 pilot, verify every requirement we agreed on for CSV import and SFTP, and flag anything missing in `docs/pilot-spec.md`."
 
 4. **Route Decisions and Action Items into Notion / Linear / Jira / Confluence (via paired official MCP servers):**
@@ -224,9 +225,11 @@ Sonarsense does not yet have native auto-sync into Notion, Linear, Jira, Conflue
 
 ---
 
-## Email-to-Tool Recipes (Works Today Without Webhooks)
+## Webhooks & Email-to-Tool Recipes
 
-On paid plans (Start: 10/mo, Pro: 30/mo, Max: 60/mo), Sonarsense Assistant includes built-in post-call email sending. Until outbound webhooks ship, you can route meeting summaries into existing team tools using their native inbound email addresses:
+Sonarsense supports outbound webhooks for Zapier, Make, n8n, Pipedream, and Activepieces so finished meeting summaries can flow automatically into Notion, Slack, Jira, Linear, Google Sheets, and CRMs.
+
+On paid plans (Start: 10/mo, Pro: 30/mo, Max: 60/mo), Sonarsense Assistant also includes built-in post-call email sending to route summaries via inbound email addresses:
 
 - **Slack:** Enable a channel's built-in email address (Slack paid plans: Channel Settings -> Integrations -> Send emails to this channel) and send your meeting summary straight into the project channel.
 - **Trello:** Copy a board's or card's Email-to-Board address (Board Menu -> Email-to-board settings) to turn each call summary into a Trello card.
@@ -247,9 +250,9 @@ See a full realistic example in [examples/sample-meeting.md](examples/sample-mee
 
 ## Privacy, Architecture, and Honest Boundaries
 
-- **EU speech-to-text without storing audio:** Real-time speech recognition runs in Frankfurt (EU) via Soniox EU. Sonarsense does not store audio or video recordings.
-- **Zero Data Retention AI inference:** Live hints and post-call summaries run via OpenRouter on Google Cloud Vertex AI with Zero Data Retention (`data_collection: deny`) and no AI model training.
-- **GDPR DPA:** Data processor based in Portugal (EU), automatic GDPR DPA available at [https://sonarsense.app/en/dpa](https://sonarsense.app/en/dpa).
+- **EU speech-to-text without storing audio:** Real-time speech recognition runs on EU infrastructure with zero audio or video recording storage.
+- **Zero Data Retention AI inference:** Live hints and post-call summaries run with Zero Data Retention and no AI model training.
+- **GDPR DPA:** Data processor based in Portugal (EU), automatic GDPR DPA available at [https://sonarsense.app/en/dpa](https://sonarsense.app/en/dpa). For the active subprocessor list, see [https://sonarsense.app/en/security](https://sonarsense.app/en/security).
 - **What we do NOT claim:** Sonarsense is not a 100% offline/local-inference app, and we do not claim HIPAA/BAA or SOC2 Type II certification.
 - **Call consent:** You are responsible for informing call participants and complying with applicable recording/transcription consent laws (such as GDPR or CIPA).
 
